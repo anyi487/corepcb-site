@@ -590,7 +590,8 @@ main:focus {
   font-size: 0.88rem;
 }
 
-.mobile-menu__contact a {
+.mobile-menu__contact a,
+.mobile-menu__contact .mobile-menu__email {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -2425,6 +2426,17 @@ body.menu-open {
   color: var(--lime);
 }
 
+.faq-direct .faq-email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 0.97rem;
+  font-weight: 650;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
 .faq-list {
   border-top: 1px solid var(--line);
 }
@@ -2751,6 +2763,11 @@ body.menu-open {
   color: var(--lime);
 }
 
+.opt {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
 .form-summary {
   margin-bottom: 20px;
   padding: 15px 17px 16px;
@@ -2847,7 +2864,8 @@ body.menu-open {
   color: #8ca197;
 }
 
-.field select.is-prefilled {
+.field select.is-prefilled,
+.field textarea.is-prefilled {
   animation: prefillPulse 750ms var(--ease-out) 1;
 }
 
@@ -2924,12 +2942,45 @@ body.menu-open {
 
 .form-status {
   margin-top: 18px;
-  padding: 16px 17px;
+  padding: 14px 16px;
   border: 1px solid rgba(201, 242, 91, 0.4);
   border-radius: 11px;
   background: rgba(201, 242, 91, 0.075);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.6;
   outline: none;
   animation: statusIn 320ms var(--ease-out) both;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.form-status[data-state="sending"] {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.form-status[data-state="error"] {
+  border-color: rgba(255, 138, 128, 0.62);
+  background: rgba(255, 138, 128, 0.085);
+  color: #ffd6d0;
+  font-weight: 500;
+}
+
+.form-status:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
+.privacy-email {
+  color: var(--ink-muted);
+  font-weight: 650;
+  overflow-wrap: anywhere;
 }
 
 .form-status h4 {
@@ -5708,7 +5759,7 @@ html.modal-open {
     <nav class="mobile-menu__footer" aria-label="Contact and quote">
       <a class="btn btn--primary btn--lg" href="#/contact">Request a factory quote <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       <div class="mobile-menu__contact">
-        <a href="mailto:sales@corepcb.com">sales@corepcb.com</a>
+        <span class="mobile-menu__email">anyianyi@qq.com</span>
         <a href="https://corepcb.com/">corepcb.com</a>
       </div>
     </nav>
@@ -6843,7 +6894,7 @@ html.modal-open {
               <div class="faq-direct">
                 <span class="mono-label">Still have a question?</span>
                 <p>Our engineers reply directly.</p>
-                <a href="mailto:sales@corepcb.com">sales@corepcb.com</a>
+                <span class="faq-email">anyianyi@qq.com</span>
                 <a href="https://corepcb.com/">corepcb.com</a>
                 <a class="text-link" href="#/contact">Send an inquiry <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
               </div>
@@ -6942,8 +6993,8 @@ html.modal-open {
             <h1 class="page-title" id="contact-title" tabindex="-1">Tell us what you’re <span class="hl">building.</span></h1>
             <p class="lede">Share your files, specs—or even a rough idea. An engineer reviews every inquiry and replies with next steps, pricing and DFM feedback.</p>
             <ul class="page-tags" aria-label="Inquiry highlights">
-              <li>Email draft + copy</li>
-              <li>No data stored on this page</li>
+              <li>Direct to our sales inbox</li>
+              <li>No account needed</li>
               <li>Within one business day</li>
             </ul>
           </div>
@@ -6977,7 +7028,7 @@ html.modal-open {
               <div class="contact-details">
                 <div class="contact-detail">
                   <span class="mono-label">Email</span>
-                  <a href="mailto:sales@corepcb.com">sales@corepcb.com</a>
+                  <p class="contact-email">anyianyi@qq.com</p>
                 </div>
                 <div class="contact-detail">
                   <span class="mono-label">Website</span>
@@ -6999,70 +7050,35 @@ html.modal-open {
                 <div><span class="mono-label">Project brief</span><h3>Request a quote</h3></div>
                 <span class="review-badge"><span class="signal-dot" aria-hidden="true"></span>Engineering review</span>
               </div>
-              <p class="form-intro">Fields marked <span class="req">*</span> are required. Your details stay in this browser until you send the email.</p>
-              <form id="rfq-form" novalidate>
+              <p class="form-intro">Fields marked <span class="req">*</span> are required. Tell us who you are and what you need—we’ll reply by email.</p>
+              <form id="inquiry-form" novalidate>
                 <div class="form-summary" id="form-summary" role="alert" tabindex="-1" hidden></div>
                 <div class="form-grid">
                   <div class="field">
-                    <label for="rfq-name">Full name <span class="req" aria-hidden="true">*</span></label>
-                    <input id="rfq-name" name="name" type="text" autocomplete="name" placeholder="e.g. Alex Chen" required aria-describedby="rfq-name-error">
-                    <p class="field-error" id="rfq-name-error" aria-live="polite"></p>
+                    <label for="inquiry-name">Full name <span class="req" aria-hidden="true">*</span></label>
+                    <input id="inquiry-name" name="name" type="text" autocomplete="name" placeholder="e.g. Alex Chen" required aria-describedby="inquiry-name-error">
+                    <p class="field-error" id="inquiry-name-error" aria-live="polite"></p>
                   </div>
                   <div class="field">
-                    <label for="rfq-email">Work email <span class="req" aria-hidden="true">*</span></label>
-                    <input id="rfq-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="rfq-email-error">
-                    <p class="field-error" id="rfq-email-error" aria-live="polite"></p>
-                  </div>
-                  <div class="field">
-                    <label for="rfq-company">Company</label>
-                    <input id="rfq-company" name="company" type="text" autocomplete="organization" placeholder="Company name">
-                  </div>
-                  <div class="field">
-                    <label for="rfq-country">Country / region</label>
-                    <input id="rfq-country" name="country" type="text" autocomplete="country-name" placeholder="e.g. Germany">
+                    <label for="inquiry-email">Work email <span class="req" aria-hidden="true">*</span></label>
+                    <input id="inquiry-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="inquiry-email-error">
+                    <p class="field-error" id="inquiry-email-error" aria-live="polite"></p>
                   </div>
                   <div class="field field--full">
-                    <label for="rfq-service">What do you need? <span class="req" aria-hidden="true">*</span></label>
-                    <select id="rfq-service" name="service" required aria-describedby="rfq-service-error">
-                      <option value="" selected disabled>Select a capability</option>
-                      <option value="PCB Fabrication">PCB fabrication</option>
-                      <option value="SMT Assembly">SMT assembly</option>
-                      <option value="Turnkey PCBA">Turnkey PCBA — sourcing + assembly</option>
-                      <option value="HDI / Rigid-Flex">HDI / rigid-flex</option>
-                      <option value="DIP &amp; Box Build">DIP &amp; box build</option>
-                      <option value="Not sure yet">Not sure yet — help me scope it</option>
-                    </select>
-                    <p class="field-error" id="rfq-service-error" aria-live="polite"></p>
-                  </div>
-                  <div class="field">
-                    <label for="rfq-quantity">Estimated quantity</label>
-                    <input id="rfq-quantity" name="quantity" type="text" inputmode="numeric" placeholder="e.g. 10 prototypes">
-                  </div>
-                  <div class="field">
-                    <label for="rfq-timing">Target timing</label>
-                    <input id="rfq-timing" name="timing" type="text" placeholder="e.g. 6 weeks from PO">
+                    <label for="inquiry-company">Company <span class="opt">(optional)</span></label>
+                    <input id="inquiry-company" name="company" type="text" autocomplete="organization" placeholder="Company name">
                   </div>
                   <div class="field field--full">
-                    <label for="rfq-details">Project details <span class="req" aria-hidden="true">*</span></label>
-                    <textarea id="rfq-details" name="details" rows="5" maxlength="1800" placeholder="Layers, board size, material, finish, testing—whatever you know so far." required aria-describedby="rfq-details-error rfq-details-hint"></textarea>
-                    <span class="field-hint" id="rfq-details-hint">Please don’t include passwords or sensitive personal data.</span>
-                    <p class="field-error" id="rfq-details-error" aria-live="polite"></p>
+                    <label for="inquiry-message">Your requirement <span class="req" aria-hidden="true">*</span></label>
+                    <textarea id="inquiry-message" name="message" rows="6" maxlength="1800" placeholder="Product, quantity, specs—layers, board size, finish, testing, target date—whatever you know so far." required aria-describedby="inquiry-message-error inquiry-message-hint"></textarea>
+                    <span class="field-hint" id="inquiry-message-hint">Please don’t include passwords or sensitive personal data. Gerber, BOM or drawings can follow by email.</span>
+                    <p class="field-error" id="inquiry-message-error" aria-live="polite"></p>
                   </div>
                 </div>
-                <button class="btn btn--primary btn--lg form-submit" type="submit"><span>Prepare email inquiry</span><svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-                <p class="form-privacy">This form opens your default email app with the inquiry ready to review and send to <a href="mailto:sales@corepcb.com">sales@corepcb.com</a>. Attach Gerber, BOM or drawings there.</p>
-                <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1" hidden>
-                  <h4>Email draft prepared</h4>
-                  <p id="form-status-message">Your inquiry is ready. Open the draft in your email app to review and send—or copy it instead.</p>
-                  <div class="form-status__actions">
-                    <a class="btn btn--primary btn--sm" id="draft-link" href="mailto:sales@corepcb.com">Open email draft <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-                    <button class="btn btn--ghost btn--sm" id="copy-inquiry" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span id="copy-label">Copy inquiry</span></button>
-                  </div>
-                  <div class="copy-fallback" id="copy-fallback" hidden>
-                    <label for="copy-fallback-text">Clipboard access is unavailable. Select the text below, then press Ctrl/Cmd + C.</label>
-                    <textarea id="copy-fallback-text" rows="5" readonly></textarea>
-                  </div>
-                </div>
+                <input id="inquiry-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+                <button class="btn btn--primary btn--lg form-submit" type="submit"><span>Send inquiry</span><svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                <p class="form-privacy">Your inquiry is sent to our sales inbox at <span class="privacy-email">anyianyi@qq.com</span> so our team can respond. We never share your details with anyone else.</p>
+                <p class="form-status" id="inq-status" role="status" aria-live="polite" tabindex="-1"></p>
               </form>
             </div>
           </div>
@@ -7110,7 +7126,7 @@ html.modal-open {
         </nav>
         <div class="footer-col footer-col--contact">
           <h2>Start a conversation</h2>
-          <a class="footer-email" href="mailto:sales@corepcb.com">sales@corepcb.com</a>
+          <span class="footer-email">anyianyi@qq.com</span>
           <a href="https://corepcb.com/">corepcb.com</a>
           <address>Shenzhen, Guangdong, China</address>
           <a class="btn btn--primary btn--sm" href="#/contact">Request a quote <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
@@ -7149,7 +7165,7 @@ html.modal-open {
     "name": "CorePCB",
     "url": "https://corepcb.com/",
     "description": "PCB fabrication and electronics assembly partner in Shenzhen, China.",
-    "email": "sales@corepcb.com",
+    "email": "anyianyi@qq.com",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Shenzhen",
@@ -7389,7 +7405,7 @@ html.modal-open {
     contact: {
       title: 'Request a Quote | CorePCB',
       description:
-        'Share your Gerber, BOM and project details with CorePCB. Prepare an email inquiry for sales@corepcb.com and request a quotation.',
+        'Share your Gerber, BOM and project details with CorePCB. Send an online inquiry and request a quotation.',
     },
   };
   const legacyRoutes = {
@@ -7642,21 +7658,23 @@ html.modal-open {
   });
 
   /* ---------------------------------------------------------------------
-     Capability prefill → inquiry select
+     Capability prefill → inquiry message (only fills an empty / auto-filled box)
      --------------------------------------------------------------------- */
-  const serviceSelect = document.getElementById('rfq-service');
+  const inquiryMessageField = document.getElementById('inquiry-message');
   $$('[data-prefill]').forEach((link) => {
     link.addEventListener('click', () => {
-      if (!serviceSelect) return;
-      const wanted = link.getAttribute('data-prefill');
-      const hasOption = Array.from(serviceSelect.options).some((option) => option.value === wanted);
-      if (!hasOption) return;
-      serviceSelect.value = wanted;
-      serviceSelect.dispatchEvent(new Event('change', { bubbles: true }));
-      serviceSelect.classList.remove('is-prefilled');
+      if (!inquiryMessageField) return;
+      const wanted = (link.getAttribute('data-prefill') || '').trim();
+      if (!wanted) return;
+      const current = inquiryMessageField.value.trim();
+      const isAutoText = /^I(?:’|')m interested in: [^\r\n]+\.$/.test(current);
+      if (current && !isAutoText) return;
+      inquiryMessageField.value = `I'm interested in: ${wanted}.`;
+      inquiryMessageField.dispatchEvent(new Event('input', { bubbles: true }));
+      inquiryMessageField.classList.remove('is-prefilled');
       // Restart the highlight animation when a different capability is chosen.
-      void serviceSelect.offsetWidth;
-      serviceSelect.classList.add('is-prefilled');
+      void inquiryMessageField.offsetWidth;
+      inquiryMessageField.classList.add('is-prefilled');
     });
   });
 
@@ -7782,53 +7800,48 @@ html.modal-open {
   }
 
   /* ---------------------------------------------------------------------
-     Inquiry form: accessible validation + mailto draft + copy fallback
+     Inquiry form — sxd25 inquiry integration
+     Every submission does BOTH of these (per the teacher's sxd25 brief):
+       ① FormSubmit AJAX → email the visitor's inquiry to MY_EMAIL (QQ inbox)
+       ② POST to the class-wide inquiry system tagged with SITE_ID
+     Configure SITE_ID / MY_EMAIL here; the form handles validation, status,
+     and never reloads or leaves the page.
      --------------------------------------------------------------------- */
-  const form = document.getElementById('rfq-form');
+  var SITE_ID  = 'sxd25-XX';            /* ← 老师分配的站点编号（sxd25-01 … sxd25-12） */
+  var MY_EMAIL = 'anyianyi@qq.com';     /* ← 接收询盘的 QQ 邮箱 */
+  var ENDPOINT = 'https://inquiry-proxy.cpu152650311.workers.dev/inquiry';
+
+  const form = document.getElementById('inquiry-form');
   if (form) {
     const formSummary = document.getElementById('form-summary');
-    const formStatus = document.getElementById('form-status');
-    const formStatusMessage = document.getElementById('form-status-message');
-    const draftLink = document.getElementById('draft-link');
-    const copyButton = document.getElementById('copy-inquiry');
-    const copyLabel = document.getElementById('copy-label');
-    const copyFallback = document.getElementById('copy-fallback');
-    const copyFallbackText = document.getElementById('copy-fallback-text');
+    const formStatus = document.getElementById('inq-status');
+    const submitButton = form.querySelector('button[type="submit"]');
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     const touched = new Set();
-    let lastInquiry = null;
+    let submitting = false;
 
     const fieldConfig = {
       name: {
-        input: document.getElementById('rfq-name'),
-        error: document.getElementById('rfq-name-error'),
+        input: document.getElementById('inquiry-name'),
+        error: document.getElementById('inquiry-name-error'),
         validate(value) {
           return value.trim() ? '' : 'Enter your full name.';
         },
       },
       email: {
-        input: document.getElementById('rfq-email'),
-        error: document.getElementById('rfq-email-error'),
+        input: document.getElementById('inquiry-email'),
+        error: document.getElementById('inquiry-email-error'),
         validate(value) {
           if (!value.trim()) return 'Enter your work email.';
           if (!emailPattern.test(value.trim())) return 'Enter a valid email address, such as name@company.com.';
           return '';
         },
       },
-      service: {
-        input: document.getElementById('rfq-service'),
-        error: document.getElementById('rfq-service-error'),
+      message: {
+        input: document.getElementById('inquiry-message'),
+        error: document.getElementById('inquiry-message-error'),
         validate(value) {
-          return value ? '' : 'Choose the capability you need.';
-        },
-      },
-      details: {
-        input: document.getElementById('rfq-details'),
-        error: document.getElementById('rfq-details-error'),
-        validate(value) {
-          if (!value.trim()) return 'Tell us a little about the project.';
-          if (value.trim().length < 8) return 'Add a little more detail so we can route your inquiry.';
-          return '';
+          return value.trim() ? '' : 'Tell us what you need—product, quantity or specs.';
         },
       },
     };
@@ -7836,8 +7849,7 @@ html.modal-open {
     const labels = {
       name: 'Full name',
       email: 'Work email',
-      service: 'What do you need?',
-      details: 'Project details',
+      message: 'Your requirement',
     };
 
     function validateField(name) {
@@ -7867,7 +7879,7 @@ html.modal-open {
         return;
       }
       formSummary.innerHTML =
-        `<h4>Please fix ${errors.length === 1 ? '1 field' : `${errors.length} fields`} before continuing</h4>` +
+        `<h4>Please fix ${errors.length === 1 ? '1 field' : `${errors.length} fields`} before sending</h4>` +
         '<ul>' +
         errors
           .map((item) => `<li><a href="#${fieldConfig[item.name].input.id}">${labels[item.name]}: ${item.message}</a></li>`)
@@ -7885,19 +7897,23 @@ html.modal-open {
       });
     }
 
-    function clearStatus() {
+    function setStatus(state, text) {
       if (!formStatus) return;
-      formStatus.hidden = true;
-      formStatusMessage.textContent = 'Your inquiry is ready. Open the draft in your email app to review and send—or copy it instead.';
-      if (copyLabel) copyLabel.textContent = 'Copy inquiry';
-      if (copyFallback) copyFallback.hidden = true;
+      formStatus.dataset.state = state;
+      formStatus.textContent = text;
     }
 
+    function clearStatus() {
+      if (!formStatus || submitting) return;
+      formStatus.textContent = '';
+      delete formStatus.dataset.state;
+    }
+
+    // Required fields: live error messages once touched, plus a clean slate when edited.
     requiredNames.forEach((name) => {
       const config = fieldConfig[name];
       if (!config || !config.input) return;
-      const eventName = config.input.tagName === 'SELECT' ? 'change' : 'input';
-      config.input.addEventListener(eventName, () => {
+      config.input.addEventListener('input', () => {
         if (formSummary) {
           formSummary.hidden = true;
           formSummary.innerHTML = '';
@@ -7906,133 +7922,96 @@ html.modal-open {
         if (touched.has(name)) validateField(name);
       });
       config.input.addEventListener('blur', () => {
-        if (!config.input.value) return; // Don't scold before the user has typed/selected.
+        if (!config.input.value) return; // Don't scold before the user has typed.
         touched.add(name);
         validateField(name);
       });
     });
 
-    // Catch a select change even after the summary was visible, including capability prefills.
-    if (fieldConfig.service && fieldConfig.service.input) {
-      fieldConfig.service.input.addEventListener('change', () => {
-        if (touched.has('service')) validateField('service');
-      });
-    }
+    // Optional fields should dismiss a stale success/error notice once edited.
+    const companyInput = document.getElementById('inquiry-company');
+    if (companyInput) companyInput.addEventListener('input', clearStatus);
 
-    // Optional fields should dismiss a stale success notice once edited.
-    ['rfq-company', 'rfq-country', 'rfq-quantity', 'rfq-timing'].forEach((id) => {
-      const input = document.getElementById(id);
-      if (input) input.addEventListener('input', clearStatus);
-    });
-
-    function buildInquiry() {
+    function buildPayload() {
       const data = new FormData(form);
       const get = (key) => String(data.get(key) || '').trim();
-      const name = get('name');
-      const email = get('email');
-      const company = get('company');
-      const country = get('country');
-      const service = get('service');
-      const quantity = get('quantity');
-      const timing = get('timing');
-      const details = get('details');
-      const subject = `Quote request — ${service}${company ? ` — ${company}` : ''}`;
-      const lines = [`Name: ${name}`, `Email: ${email}`];
-      if (company) lines.push(`Company: ${company}`);
-      if (country) lines.push(`Country / region: ${country}`);
-      lines.push(`Capability: ${service}`);
-      if (quantity) lines.push(`Estimated quantity: ${quantity}`);
-      if (timing) lines.push(`Target timing: ${timing}`);
-      lines.push('', 'Project details:', details);
-      const body = lines.join('\r\n');
-      const mailto = `mailto:sales@corepcb.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      return { subject, body, mailto };
+      return {
+        name: get('name'),
+        email: get('email'),
+        company: get('company'),
+        message: get('message'),
+        honey: String(data.get('_honey') || ''),
+      };
     }
 
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', function (event) {
       event.preventDefault();
+      if (submitting) return;
       requiredNames.forEach((name) => touched.add(name));
       const errors = collectErrors();
       if (errors.length) {
-        if (formStatus) formStatus.hidden = true;
+        clearStatus();
         renderSummary(errors);
         focusSummary();
-        const firstInvalid = fieldConfig[errors[0].name].input;
-        if (firstInvalid) {
-          // Let the summary links remain the primary route while still leaving focus in view.
-          firstInvalid.setAttribute('aria-describedby', firstInvalid.getAttribute('aria-describedby') || '');
-        }
         return;
       }
 
       renderSummary([]);
-      lastInquiry = buildInquiry();
-      draftLink.href = lastInquiry.mailto;
+      const payload = buildPayload();
+      submitting = true;
+      if (submitButton) submitButton.disabled = true;
       if (formStatus) {
-        formStatus.hidden = false;
-        formStatusMessage.textContent =
-          'Your inquiry is ready. Open the draft in your email app to review and send—or copy it instead.';
+        setStatus('sending', 'Sending...');
         formStatus.focus({ preventScroll: true });
         formStatus.scrollIntoView({
           behavior: prefersReducedMotion() ? 'auto' : 'smooth',
           block: 'nearest',
         });
       }
-    });
 
-    if (copyButton && copyLabel) {
-      copyButton.addEventListener('click', async () => {
-        if (!lastInquiry) return;
-        const plainText = `To: sales@corepcb.com\r\nSubject: ${lastInquiry.subject}\r\n\r\n${lastInquiry.body}`;
-        let copied = false;
-        try {
-          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-            await navigator.clipboard.writeText(plainText);
-            copied = true;
-          }
-        } catch (error) {
-          copied = false;
-        }
-        if (!copied) {
-          const helper = document.createElement('textarea');
-          helper.value = plainText;
-          helper.setAttribute('readonly', '');
-          helper.setAttribute('aria-hidden', 'true');
-          helper.style.position = 'fixed';
-          helper.style.top = '-1000px';
-          helper.style.opacity = '0';
-          document.body.appendChild(helper);
-          helper.select();
-          try {
-            copied = document.execCommand('copy');
-          } catch (error) {
-            copied = false;
-          }
-          helper.remove();
-        }
-        if (copied) {
-          copyLabel.textContent = 'Copied to clipboard';
-          if (copyFallback) copyFallback.hidden = true;
-          window.setTimeout(() => {
-            if (copyLabel && copyLabel.textContent === 'Copied to clipboard') copyLabel.textContent = 'Copy inquiry';
-          }, 2600);
-        } else if (copyFallback && copyFallbackText) {
-          copyFallback.hidden = false;
-          copyLabel.textContent = 'Select the text below to copy';
-          copyFallbackText.value = plainText;
-          copyFallbackText.focus({ preventScroll: true });
-          copyFallbackText.select();
-          copyFallback.scrollIntoView({
-            behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-            block: 'nearest',
+      /* ① 发一封到我的 QQ 邮箱（FormSubmit） */
+      var p1 = fetch('https://formsubmit.co/ajax/' + encodeURIComponent(MY_EMAIL), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          name: payload.name, email: payload.email,
+          company: payload.company, message: payload.message,
+          _subject: '网站询盘 · ' + payload.name,
+        }),
+      }).catch(function () { return null; });
+
+      /* ② 提交到班级统一询盘系统 */
+      var p2 = fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          source: SITE_ID, name: payload.name, email: payload.email,
+          company: payload.company, message: payload.message,
+          site_url: location.origin, page: location.pathname,
+          _honey: payload.honey,
+        }),
+      }).then(function (r) { return r.json(); });
+
+      Promise.all([p1, p2]).then(function (res) {
+        var j = res[1];
+        if (j && j.success) {
+          setStatus('success', 'Thank you — your inquiry has been received.');
+          form.reset();
+          touched.clear();
+          requiredNames.forEach((name) => {
+            const config = fieldConfig[name];
+            if (config.error) config.error.textContent = '';
+            config.input.removeAttribute('aria-invalid');
           });
+        } else {
+          setStatus('error', (j && j.message) || 'Please fill in name, email and message.');
         }
+      }).catch(function () {
+        setStatus('error', 'Network error — please try again.');
+      }).then(function () {
+        submitting = false;
+        if (submitButton) submitButton.disabled = false;
       });
-    }
-
-    // Clearing a stale success/nudge when the user starts a new draft with browser autofill.
-    form.addEventListener('input', () => {
-      if (formStatus && !formStatus.hidden) clearStatus();
     });
   }
 
