@@ -7077,7 +7077,7 @@ html.modal-open {
                 </div>
                 <input id="inquiry-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
                 <button class="btn btn--primary btn--lg form-submit" type="submit"><span>Send inquiry</span><svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-                <p class="form-privacy">Your inquiry is sent to our sales inbox at <span class="privacy-email">anyianyi0117@qq.com</span> so our team can respond. We never share your details with anyone else.</p>
+                <p class="form-privacy">Your inquiry is delivered to our sales inbox at <span class="privacy-email">anyianyi0117@qq.com</span> and recorded in our inquiry system so our team can respond. Delivery uses FormSubmit and an HTTPS relay provider; we don’t sell your details or use them for marketing.</p>
                 <p class="form-status" id="inq-status" role="status" aria-live="polite" tabindex="-1"></p>
               </form>
             </div>
@@ -7806,10 +7806,21 @@ html.modal-open {
        ② POST to the class-wide inquiry system tagged with SITE_ID
      Configure SITE_ID / MY_EMAIL here; the form handles validation, status,
      and never reloads or leaves the page.
+
+     Reliability (2026-12-23): visitors on networks where workers.dev is
+     unreachable/DNS-poisoned never got request ②; the pending fetch also left
+     the button spinning at "Sending..." forever. Every request now has a
+     timeout, and ② falls back to a CORS relay that forwards the same JSON to
+     the same class-system endpoint. Direct is always tried first.
      --------------------------------------------------------------------- */
   var SITE_ID  = 'SITE_陈妍如';          /* ← 用户提供的站点编号（文档示例格式为 sxd25-01 … sxd25-12） */
   var MY_EMAIL = 'anyianyi0117@qq.com';     /* ← 接收询盘的 QQ 邮箱 */
   var ENDPOINT = 'https://inquiry-proxy.cpu152650311.workers.dev/inquiry';
+  var RELAY_ENDPOINT = 'https://cors.syrins.tech/?url=' + encodeURIComponent(ENDPOINT);
+  var EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/' + encodeURIComponent(MY_EMAIL);
+  var EMAIL_TIMEOUT_MS = 10000;
+  var DIRECT_TIMEOUT_MS = 5000;
+  var RELAY_TIMEOUT_MS = 15000;
 
   const form = document.getElementById('inquiry-form');
   if (form) {
@@ -7944,6 +7955,48 @@ html.modal-open {
       };
     }
 
+    function fetchTextWithTimeout(url, options, timeoutMs) {
+      const controller = new AbortController();
+      const timer = window.setTimeout(function () { controller.abort(); }, timeoutMs);
+      return fetch(url, Object.assign({}, options, { signal: controller.signal }))
+        .then(function (response) {
+          return response.text().then(function (text) {
+            window.clearTimeout(timer);
+            return { ok: response.ok, status: response.status, text: text };
+          });
+        })
+        .catch(function (error) {
+          window.clearTimeout(timer);
+          throw error;
+        });
+    }
+
+    function parseJson(text) {
+      try { return JSON.parse(text); } catch (error) { return null; }
+    }
+
+    function readInquiryResult(result) {
+      const json = parseJson(result.text);
+      if (json && typeof json.success !== 'undefined') return json;
+      throw new Error('Unexpected inquiry system response (HTTP ' + result.status + ')');
+    }
+
+    function sendToClassSystem(classPayload) {
+      const options = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(classPayload),
+      };
+      return fetchTextWithTimeout(ENDPOINT, options, DIRECT_TIMEOUT_MS)
+        .then(readInquiryResult)
+        .catch(function () {
+          // The direct endpoint is unreachable on some networks (workers.dev is
+          // commonly DNS-poisoned/blocked in mainland China). Retry the SAME
+          // request through a CORS relay that forwards it to the SAME endpoint.
+          return fetchTextWithTimeout(RELAY_ENDPOINT, options, RELAY_TIMEOUT_MS).then(readInquiryResult);
+        });
+    }
+
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       if (submitting) return;
@@ -7969,8 +8022,8 @@ html.modal-open {
         });
       }
 
-      /* ① 发一封到我的 QQ 邮箱（FormSubmit） */
-      var p1 = fetch('https://formsubmit.co/ajax/' + encodeURIComponent(MY_EMAIL), {
+      /* ① 发一封到我的 QQ 邮箱（FormSubmit）——加超时，避免请求悬挂时一直停在 Sending... */
+      var p1 = fetchTextWithTimeout(EMAIL_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
@@ -7978,19 +8031,17 @@ html.modal-open {
           company: payload.company, message: payload.message,
           _subject: '网站询盘 · ' + payload.name,
         }),
-      }).catch(function () { return null; });
+      }, EMAIL_TIMEOUT_MS)
+        .then(function (result) { return parseJson(result.text); })
+        .catch(function () { return null; });
 
-      /* ② 提交到班级统一询盘系统 */
-      var p2 = fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          source: SITE_ID, name: payload.name, email: payload.email,
-          company: payload.company, message: payload.message,
-          site_url: location.origin, page: location.pathname,
-          _honey: payload.honey,
-        }),
-      }).then(function (r) { return r.json(); });
+      /* ② 提交到班级统一询盘系统：先直连；被网络阻断/超时后自动经中继重试同一请求 */
+      var p2 = sendToClassSystem({
+        source: SITE_ID, name: payload.name, email: payload.email,
+        company: payload.company, message: payload.message,
+        site_url: location.origin, page: location.pathname,
+        _honey: payload.honey,
+      });
 
       Promise.all([p1, p2]).then(function (res) {
         var j = res[1];
