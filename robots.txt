@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anyi487.github.io/corepcb-site/sitemap.xml
