@@ -7803,8 +7803,9 @@ html.modal-open {
      Inquiry form — sxd25 inquiry integration
      Every submission does BOTH of these (per the teacher's sxd25 brief):
        ① FormSubmit AJAX → email the visitor's inquiry to MY_EMAIL (QQ inbox)
-       ② POST to the class-wide inquiry system tagged with SITE_ID
-     Configure SITE_ID / MY_EMAIL here; the form handles validation, status,
+       ② POST to the class-wide inquiry system tagged with SOURCE (my name)
+     Configure SOURCE / MY_EMAIL here per 《sxd25-询盘接入-只需要填写名字》;
+     the form handles validation, status,
      and never reloads or leaves the page.
 
      Reliability (2026-12-23): visitors on networks where workers.dev is
@@ -7813,7 +7814,7 @@ html.modal-open {
      timeout, and ② falls back to a CORS relay that forwards the same JSON to
      the same class-system endpoint. Direct is always tried first.
      --------------------------------------------------------------------- */
-  var SITE_ID  = 'SITE_陈妍如';          /* ← 用户提供的站点编号（文档示例格式为 sxd25-01 … sxd25-12） */
+  var SOURCE   = '陈妍如';                /* ← 只改这里：填你的名字（老师那边按这个名字录入） */
   var MY_EMAIL = 'anyianyi0117@qq.com';     /* ← 接收询盘的 QQ 邮箱 */
   var ENDPOINT = 'https://inquiry-proxy.cpu152650311.workers.dev/inquiry';
   var RELAY_ENDPOINT = 'https://cors.syrins.tech/?url=' + encodeURIComponent(ENDPOINT);
@@ -8037,7 +8038,7 @@ html.modal-open {
 
       /* ② 提交到班级统一询盘系统：先直连；被网络阻断/超时后自动经中继重试同一请求 */
       var p2 = sendToClassSystem({
-        source: SITE_ID, name: payload.name, email: payload.email,
+        source: SOURCE, name: payload.name, email: payload.email,
         company: payload.company, message: payload.message,
         site_url: location.origin, page: location.pathname,
         _honey: payload.honey,
