@@ -11,9 +11,10 @@ Contact: anyianyi0117@qq.com · online inquiry: https://anyi487.github.io/corepc
 - [PCB Fabrication, SMT Assembly & Turnkey PCBA](https://anyi487.github.io/corepcb-site/capabilities/): PCB fabrication, SMT assembly, HDI, rigid-flex, turnkey sourcing and box-build services from one Shenzhen factory. 2–32 layers, 3/3 mil, 12 oz copper.
 - [Industries We Serve](https://anyi487.github.io/corepcb-site/industries/): PCB and PCBA manufacturing for industrial control, telecom and 5G, IoT, consumer audio, automotive, medical, energy and aerospace teams.
 - [PCB Manufacturing Process: From Gerber to Delivery](https://anyi487.github.io/corepcb-site/process/): See how CorePCB moves a project from Gerber and BOM review through PCB fabrication, SMT assembly, inspection, electrical testing and final delivery.
+- [How It Works](https://anyi487.github.io/corepcb-site/how-it-works/): See the six simple steps from inquiry to quotation, prototyping, confirmation, production and shipment with CorePCB in Shenzhen.
 - [Quality Control & PCB Inspection](https://anyi487.github.io/corepcb-site/quality/): Inspection, electrical test, X-ray, functional test and quality documentation at CorePCB, built into every stage from prototype to production.
 - [Inside Our Shenzhen PCB & SMT Factory](https://anyi487.github.io/corepcb-site/factory/): Tour the 45,000 m² CorePCB facility in Shenzhen: 9 SMT and 4 DIP lines, inspection equipment, engineering teams and real production floors.
-- [PCB & PCBA FAQ: Files, Lead Times, Quality](https://anyi487.github.io/corepcb-site/faq/): Answers for PCB and PCBA buyers on files, lead times, quality standards, component sourcing, shipping terms, certifications and documentation.
+- [Frequently Asked Questions](https://anyi487.github.io/corepcb-site/faq/): Answers on PCB and PCBA costs, lead times, prototyping, files, shipping, quality standards and component sourcing from our Shenzhen factory.
 - [Request a PCB Fabrication & Assembly Quote](https://anyi487.github.io/corepcb-site/contact/): Request a PCB fabrication or PCBA quote from CorePCB. Send your name, email, company and requirement; our Shenzhen team replies within one business day.
 
 ## Sitemap
