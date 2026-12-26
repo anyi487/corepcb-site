@@ -49,9 +49,21 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://anyi487.github.io/corepcb-site/contact/</loc>
+    <loc>https://anyi487.github.io/corepcb-site/shipping/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://anyi487.github.io/corepcb-site/quote/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://anyi487.github.io/corepcb-site/contact/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
