@@ -15,7 +15,9 @@ Contact: anyianyi0117@qq.com · online inquiry: https://anyi487.github.io/corepc
 - [Quality Control & PCB Inspection](https://anyi487.github.io/corepcb-site/quality/): Inspection, electrical test, X-ray, functional test and quality documentation at CorePCB, built into every stage from prototype to production.
 - [Inside Our Shenzhen PCB & SMT Factory](https://anyi487.github.io/corepcb-site/factory/): Tour the 45,000 m² CorePCB facility in Shenzhen: 9 SMT and 4 DIP lines, inspection equipment, engineering teams and real production floors.
 - [Frequently Asked Questions](https://anyi487.github.io/corepcb-site/faq/): Answers on PCB and PCBA costs, lead times, prototyping, files, shipping, quality standards and component sourcing from our Shenzhen factory.
-- [Request a PCB Fabrication & Assembly Quote](https://anyi487.github.io/corepcb-site/contact/): Request a PCB fabrication or PCBA quote from CorePCB. Send your name, email, company and requirement; our Shenzhen team replies within one business day.
+- [Shipping & Delivery](https://anyi487.github.io/corepcb-site/shipping/): How CorePCB packs, ships and tracks PCB orders: typical PCB and PCBA lead times, express and freight costs, EXW, FOB and DDP trade terms.
+- [Get a Quote](https://anyi487.github.io/corepcb-site/quote/): Get a PCB or PCBA quote from CorePCB: share quantity, layers, board size, thickness, surface finish, lead time, Gerber status and email.
+- [Contact CorePCB](https://anyi487.github.io/corepcb-site/contact/): Contact CorePCB about your PCB or PCBA project. Send a general inquiry or ask an engineering question; our Shenzhen team replies within one business day.
 
 ## Sitemap
 - [sitemap.xml](https://anyi487.github.io/corepcb-site/sitemap.xml)
