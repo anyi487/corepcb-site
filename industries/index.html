@@ -25,7 +25,7 @@
   <link rel="canonical" href="https://anyi487.github.io/corepcb-site/industries/">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   
-  <link rel="stylesheet" href="../assets/css/styles.6eddb5d384.css">
+  <link rel="stylesheet" href="../assets/css/styles.bd36033cf2.css">
   <script>document.documentElement.classList.add('js');</script>
   <noscript>
     <style>
@@ -123,7 +123,7 @@
     </noscript>
 
     <!-- =====================================================================
-         PAGE: INDUSTRIES
+         PAGE: INDUSTRIES WE SERVE (overview → 3 industry subpages)
          ===================================================================== -->
     <div class="page page--industries" id="industries" data-page="industries" aria-labelledby="industries-title">
       <header class="page-hero" data-index="02">
@@ -133,11 +133,11 @@
             <p class="page-hero__note">Different environments. Different requirements.</p>
           </div>
           <div class="page-hero__copy">
-            <h1 class="page-title" id="industries-title" tabindex="-1">Different boards. <span class="hl">Different pressures.</span></h1>
-            <p class="lede">From factory floors to field-deployed nodes, the process is tuned to the environment your electronics will face. Pick a vertical to see how we approach it—then look at the sectors we support beyond them.</p>
+            <h1 class="page-title" id="industries-title" tabindex="-1">Industries We <span class="hl">Serve</span></h1>
+            <p class="lede">From factory-floor controllers to 5G radios and connected sensors, the board has to fit the environment it lives in. Explore the industries we support and the PCB requirements behind each one.</p>
             <ul class="page-tags" aria-label="Industry highlights">
-              <li>4 verticals in focus</li>
-              <li>Automotive · medical · energy · aerospace</li>
+              <li>3 industry guides</li>
+              <li>Industrial control · Telecom &amp; 5G · IoT &amp; wireless</li>
               <li>IATF 16949 · IPC Class 3 options</li>
             </ul>
           </div>
@@ -146,169 +146,49 @@
 
       <div class="page-body industries">
         <div class="container">
-          <h2 class="sr-only">Core industry verticals at a glance</h2>
-          <div class="industry-tabs" role="tablist" aria-label="Industries we serve">
-            <button class="industry-tab" type="button" role="tab" id="tab-industrial" aria-selected="true" aria-controls="panel-industrial" tabindex="0"><span class="industry-tab__num">01</span><span>Industrial control</span></button>
-            <button class="industry-tab" type="button" role="tab" id="tab-telecom" aria-selected="false" aria-controls="panel-telecom" tabindex="-1"><span class="industry-tab__num">02</span><span>Telecom &amp; 5G</span></button>
-            <button class="industry-tab" type="button" role="tab" id="tab-iot" aria-selected="false" aria-controls="panel-iot" tabindex="-1"><span class="industry-tab__num">03</span><span>IoT &amp; wireless</span></button>
-            <button class="industry-tab" type="button" role="tab" id="tab-consumer" aria-selected="false" aria-controls="panel-consumer" tabindex="-1"><span class="industry-tab__num">04</span><span>Consumer &amp; audio</span></button>
-          </div>
-
-          <div class="industry-panels">
-            <div class="industry-panel" id="panel-industrial" role="tabpanel" aria-labelledby="tab-industrial">
-              <figure class="industry-figure">
-                <div class="industry-media">
-                  <img src="../assets/img/ind_industrial.webp" width="801" height="565" loading="lazy" decoding="async" alt="RS485 communication interface bare PCB with fine-pitch copper routing and surface-mount pads">
-                  <span class="specimen-code" aria-hidden="true">RS485 / INTERFACE</span>
-                </div>
-                <figcaption><span>Industrial control</span><span>Bare board · precision routing</span></figcaption>
+          <h2 class="sr-only">Industries we serve — choose an industry to read its PCB guide</h2>
+          <div class="industry-card-grid">
+            <a class="industry-card" href="../industries/industrial-control/" data-reveal>
+              <figure class="industry-card__media">
+                <img src="../assets/img/ind_industrial.webp" width="801" height="565" loading="lazy" decoding="async" alt="RS485 communication interface bare PCB with fine-pitch copper routing and surface-mount pads">
+                <span class="specimen-code" aria-hidden="true">RS485 / INTERFACE</span>
               </figure>
-              <div class="industry-content">
+              <div class="industry-card__body">
                 <p class="overhead">Industrial control</p>
-                <h3>Reliable where downtime isn’t an option.</h3>
-                <p>PLCs, motor drives, HMIs and IIoT gateways face heat, vibration and years of continuous service. We match materials, copper and inspection to that environment—not the other way around.</p>
-                <div class="metric-row">
-                  <div class="metric"><strong>32L</strong><span>multilayer capability</span></div>
-                  <div class="metric"><strong>12 oz</strong><span>heavy copper</span></div>
-                  <div class="metric"><strong>4 kV</strong><span>HiPot isolation</span></div>
-                  <div class="metric"><strong>±5%</strong><span>impedance control</span></div>
-                </div>
-                <ul class="chip-row" aria-label="Typical industrial applications">
-                  <li>PLC / PAC</li><li>Servo &amp; VFD drives</li><li>HMI</li><li>DIN-rail modules</li><li>IIoT gateways</li>
-                </ul>
-                <a class="text-link" href="../quote/?interest=PCB%20Fabrication" data-prefill="PCB Fabrication">Discuss an industrial build <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                <h2>Industrial Control PCB</h2>
+                <p>Reliable multilayer and heavy-copper boards for PLCs, motor drives, HMIs and IIoT gateways that must keep running through heat, vibration and continuous service.</p>
+                <span class="industry-card__more">Explore Industrial Control PCB <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
               </div>
-            </div>
+            </a>
 
-            <div class="industry-panel" id="panel-telecom" role="tabpanel" aria-labelledby="tab-telecom" hidden>
-              <figure class="industry-figure">
-                <div class="industry-media">
-                  <img src="../assets/img/ind_telecom.webp" width="801" height="565" loading="lazy" decoding="async" alt="Four-element microstrip patch antenna array on a dark low-loss RF substrate">
-                  <span class="specimen-code" aria-hidden="true">RF / ANTENNA ARRAY</span>
-                </div>
-                <figcaption><span>Telecom &amp; 5G</span><span>RF laminate · antenna array</span></figcaption>
+            <a class="industry-card" href="../industries/telecom-5g/" data-reveal style="--delay:80ms">
+              <figure class="industry-card__media">
+                <img src="../assets/img/ind_telecom.webp" width="801" height="565" loading="lazy" decoding="async" alt="Four-element microstrip patch antenna array on a dark low-loss RF substrate">
+                <span class="specimen-code" aria-hidden="true">RF / ANTENNA ARRAY</span>
               </figure>
-              <div class="industry-content">
+              <div class="industry-card__body">
                 <p class="overhead">Telecom &amp; 5G</p>
-                <h3>Signal integrity at GHz speeds.</h3>
-                <p>Low-loss laminates, controlled impedance and back-drilling help keep high-speed channels clean—from RF front ends to dense, high-layer backplanes for baseband and optical systems.</p>
-                <div class="metric-row">
-                  <div class="metric"><strong>32L</strong><span>backplane capability</span></div>
-                  <div class="metric"><strong>±5%</strong><span>impedance tolerance</span></div>
-                  <div class="metric"><strong>0.4 mm</strong><span>BGA pitch routing</span></div>
-                  <div class="metric"><strong>28 GHz+</strong><span>RF-capable stackups</span></div>
-                </div>
-                <ul class="chip-row" aria-label="Typical telecom applications">
-                  <li>5G AAU / RRU</li><li>BBU &amp; backplanes</li><li>Optical transport</li><li>Data-center switches</li>
-                </ul>
-                <a class="text-link" href="../quote/?interest=PCB%20Fabrication" data-prefill="PCB Fabrication">Discuss a telecom build <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                <h2>Telecom &amp; 5G PCB</h2>
+                <p>Low-loss RF and high-speed multilayer boards with controlled impedance for 5G radios, backplanes, optical transport and data-center networks.</p>
+                <span class="industry-card__more">Explore Telecom &amp; 5G PCB <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
               </div>
-            </div>
+            </a>
 
-            <div class="industry-panel" id="panel-iot" role="tabpanel" aria-labelledby="tab-iot" hidden>
-              <figure class="industry-figure">
-                <div class="industry-media">
-                  <img src="../assets/img/ind_iot.webp" width="1400" height="875" loading="lazy" decoding="async" alt="STM32 and GSM communication board with antenna modules and edge connectors">
-                  <span class="specimen-code" aria-hidden="true">IoT / CELLULAR + MCU</span>
-                </div>
-                <figcaption><span>IoT &amp; wireless</span><span>Communication board · wireless integration</span></figcaption>
+            <a class="industry-card" href="../industries/iot-wireless/" data-reveal style="--delay:160ms">
+              <figure class="industry-card__media">
+                <img src="../assets/img/ind_iot.webp" width="1400" height="875" loading="lazy" decoding="async" alt="STM32 and GSM communication board with antenna modules and edge connectors">
+                <span class="specimen-code" aria-hidden="true">IoT / CELLULAR + MCU</span>
               </figure>
-              <div class="industry-content">
+              <div class="industry-card__body">
                 <p class="overhead">IoT &amp; wireless</p>
-                <h3>Small boards. Big connectivity.</h3>
-                <p>Cellular, BLE and LoRa designs pack RF, sensors and power management into tight spaces. Rigid-flex and any-layer HDI help remove connectors and reclaim room for what matters.</p>
-                <div class="metric-row">
-                  <div class="metric"><strong>8L</strong><span>rigid-flex</span></div>
-                  <div class="metric"><strong>75 µm</strong><span>laser microvia</span></div>
-                  <div class="metric"><strong>50 / 100 Ω</strong><span>RF impedance</span></div>
-                  <div class="metric"><strong>3/3 mil</strong><span>fine-pitch HDI</span></div>
-                </div>
-                <ul class="chip-row" aria-label="Typical IoT applications">
-                  <li>Cellular &amp; LoRa gateways</li><li>Smart sensors</li><li>Wearables</li><li>Industrial IoT nodes</li>
-                </ul>
-                <a class="text-link" href="../quote/?interest=HDI%20%2F%20Rigid-Flex" data-prefill="HDI / Rigid-Flex">Discuss an IoT build <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                <h2>IoT &amp; Wireless PCB</h2>
+                <p>Compact HDI and rigid-flex boards that pack RF, sensors and power management into cellular, LoRa and BLE devices—even in tight enclosures.</p>
+                <span class="industry-card__more">Explore IoT &amp; Wireless PCB <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
               </div>
-            </div>
-
-            <div class="industry-panel" id="panel-consumer" role="tabpanel" aria-labelledby="tab-consumer" hidden>
-              <figure class="industry-figure">
-                <div class="industry-media">
-                  <img src="../assets/img/ind_consumer.webp" width="801" height="565" loading="lazy" decoding="async" alt="AudioScape hi-fi audio circuit board with large electrolytic capacitors, terminal blocks and heat sinks">
-                  <span class="specimen-code" aria-hidden="true">AUDIO / POWER STAGE</span>
-                </div>
-                <figcaption><span>Consumer &amp; audio</span><span>Assembled audio board</span></figcaption>
-              </figure>
-              <div class="industry-content">
-                <p class="overhead">Consumer &amp; audio</p>
-                <h3>From first sample to volume ramp.</h3>
-                <p>Compact HDI, fine-pitch placement and a production plan that scales. We support NPI, design-for-cost feedback and volume assembly under one roof.</p>
-                <div class="metric-row">
-                  <div class="metric"><strong>01005</strong><span>passive placement</span></div>
-                  <div class="metric"><strong>3+N+3</strong><span>any-layer HDI</span></div>
-                  <div class="metric"><strong>8M/day</strong><span>placement capacity</span></div>
-                  <div class="metric"><strong>5 days</strong><span>NPI prototype</span></div>
-                </div>
-                <ul class="chip-row" aria-label="Typical consumer and audio applications">
-                  <li>Smart home</li><li>Audio &amp; hi-fi</li><li>Wearables &amp; hearables</li><li>Set-top boxes</li>
-                </ul>
-                <a class="text-link" href="../quote/?interest=Turnkey%20PCBA" data-prefill="Turnkey PCBA">Discuss a consumer build <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-              </div>
-            </div>
+            </a>
           </div>
-          <p class="industry-foot" data-reveal>Also supporting programs in automotive electronics, medical devices, new energy and aerospace &amp; defense. <a class="inline-link" href="../quote/"><span>Tell us what standards your product requires</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
 
-          <section class="content-section" aria-labelledby="sector-briefs-title">
-            <div class="content-head" data-reveal>
-              <div><p class="kicker"><span>03</span> / Beyond the four</p></div>
-              <div>
-                <h2 id="sector-briefs-title">Regulated, high-stakes, <span class="hl">or simply high-volume.</span></h2>
-                <p class="lede">The same factory, tuned to a different set of standards. These are the programs buyers ask about most often.</p>
-              </div>
-            </div>
-
-            <div class="info-grid info-grid--2">
-              <article class="info-card sector-card" data-reveal>
-                <span class="info-card__tag">Automotive electronics</span>
-                <h3>Built for the road—and the audit.</h3>
-                <p>ADAS, engine control units, infotainment and power modules, supported by automotive quality discipline and production documentation.</p>
-                <ul class="info-card__list">
-                  <li>IATF 16949 quality system</li>
-                  <li>PPAP and IMDS documentation available</li>
-                  <li>High-reliability assembly and traceability</li>
-                </ul>
-              </article>
-              <article class="info-card sector-card" data-reveal style="--delay:70ms">
-                <span class="info-card__tag">Medical devices</span>
-                <h3>Traceable when it matters most.</h3>
-                <p>Patient monitors, diagnostic equipment and therapy electronics, built with medical-device process controls and serialization where required.</p>
-                <ul class="info-card__list">
-                  <li>ISO 13485-aligned processes</li>
-                  <li>Serialization and lot-level traceability</li>
-                  <li>IPC Class 3 inspection options</li>
-                </ul>
-              </article>
-              <article class="info-card sector-card" data-reveal>
-                <span class="info-card__tag">New energy</span>
-                <h3>More current. Less heat.</h3>
-                <p>Solar inverters, EV chargers and battery management systems call for high-current layouts, thermal management and heavy copper.</p>
-                <ul class="info-card__list">
-                  <li>Heavy copper up to 12 oz</li>
-                  <li>High-voltage clearance and isolation</li>
-                  <li>Thermal via arrays and metal-core options</li>
-                </ul>
-              </article>
-              <article class="info-card sector-card" data-reveal style="--delay:70ms">
-                <span class="info-card__tag">Aerospace &amp; defense</span>
-                <h3>Documented for the long mission.</h3>
-                <p>High-reliability electronics with extended-temperature testing, conformal coating and inspection records that travel with the build.</p>
-                <ul class="info-card__list">
-                  <li>IPC Class 3 inspection options</li>
-                  <li>Conformal coating and extended temperature testing</li>
-                  <li>Controlled, traceable processes</li>
-                </ul>
-              </article>
-            </div>
-          </section>
+          <p class="industry-foot" data-reveal>Also supporting programs in automotive electronics, medical devices, new energy and aerospace &amp; defense. <a class="inline-link" href="../quote/?interest=PCB%20Fabrication" data-prefill="PCB Fabrication"><span>Tell us what standards your product requires</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
         </div>
       </div>
 
@@ -321,7 +201,7 @@
               <p>Share the operating environment, certifications and volume target. We’ll map them to materials, inspection and process choices.</p>
             </div>
             <div class="page-cta__actions">
-              <a class="btn btn--primary btn--lg" href="../quote/">Discuss your application <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+              <a class="btn btn--primary btn--lg" href="../quote/">Get a Quote <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
               <a class="btn btn--ghost btn--lg" href="../capabilities/">Review capabilities</a>
             </div>
           </div>
@@ -486,6 +366,6 @@
   ]
 }
   </script>
-  <script src="../assets/js/app.aa937b9232.js" defer></script>
+  <script src="../assets/js/app.f06eb58d60.js" defer></script>
 </body>
 </html>
